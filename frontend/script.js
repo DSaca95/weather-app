@@ -22,12 +22,12 @@ function getCountriesWithCapital(data) {
     filteredData.sort((a, b) => a.capital.localeCompare(b.capital));
   
     return filteredData;
-  }
+}
 
 async function main() {
-const countries = await getApi();
-const capitalList = await getCountriesWithCapital(countries);
-console.log(capitalList);
+  const countries = await getApi();
+  const capitalList = await getCountriesWithCapital(countries);
+  console.log(capitalList);
 }
 
 window.addEventListener('load', main)
