@@ -48,15 +48,26 @@ function renderCapitalWeatherData(data) {
   weatherDiv.innerHTML = '';
 
   const weatherStructure = `
-    <h1>${data.location.name}</h1>
-    <p>${data.location.localtime}</p>
-    <p>${data.current.cloud}%</p>
-    <p>${data.current.temp_c}°C - ${data.current.condition.text}</p>
-    <p>${data.current.temp_f}°F</p>
-    <p>${data.current.wind_dir}</p>
-    <p>${data.current.wind_kph}Km/H</p>
-    <p>${data.current.uv}UV</p>
-  `;
+  <div class="weather-card">
+    <div class="weather-header">
+      <h1>${data.location.name}</h1>
+      <p class="localtime">${data.location.localtime}</p>
+    </div>
+    <div class="weather-main">
+      <img src="https:${data.current.condition.icon}" alt="${data.current.condition.text}">
+      <div class="temperature-info">
+        <p class="temp-c">${data.current.temp_c}°C</p>
+        <p class="condition">${data.current.condition.text}</p>
+        <p class="temp-f">${data.current.temp_f}°F</p>
+      </div>
+    </div>
+    <div class="weather-details">
+      <p>☁️ Cloud: <strong>${data.current.cloud}%</strong></p>
+      <p>🌬️ Wind: <strong>${data.current.wind_kph} km/h</strong> (${data.current.wind_dir})</p>
+      <p>🌞 UV-index: <strong>${data.current.uv}</strong></p>
+    </div>
+  </div>
+`;
 
   weatherDiv.insertAdjacentHTML('beforeend', weatherStructure)
   console.log(data);
