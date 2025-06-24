@@ -1,1 +1,13 @@
-/* Add your CSS rules here */
+
+
+
+/*DESKTOP*/
+@media screen and (max-width: 1080px) {
+    
+}
+
+
+/*MOBILE*/
+@media screen and (max-width: 576px) {
+    
+}
