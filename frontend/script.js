@@ -1,5 +1,8 @@
-async function getApi(){
-    const url = `https://jvvkjy8utk.execute-api.eu-central-1.amazonaws.com/tourist/api/countries/all`;
+const touristUrl = `https://jvvkjy8utk.execute-api.eu-central-1.amazonaws.com/tourist/api/countries/all`;
+
+
+async function getApi(url){
+    
     try {
         const response = await fetch(url);
         const data = await response.json();
@@ -24,7 +27,7 @@ function getCountriesWithCapital(data) {
 }
 
 async function main() {
-  const countries = await getApi();
+  const countries = await getApi(touristUrl);
   const capitalList = await getCountriesWithCapital(countries);
   console.log(capitalList);
 }
