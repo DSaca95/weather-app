@@ -10,24 +10,23 @@ async function getApi(){
 }
 
 function getCountriesWithCapital(data) {
-    const filteredData = data
-      .filter(element => Array.isArray(element.capitals) && element.capitals.length > 0)
-      .map(element => {
+    const filteredData = data.filter(element => element.capitals && element.capitals.length > 0);
+    const listedCapitals = filteredData.map(element => {
         return {
           country: element.name.common,
           capital: element.capitals[0],
         };
       });
   
-    filteredData.sort((a, b) => a.capital.localeCompare(b.capital));
+    listedCapitals.sort((a, b) => a.capital.localeCompare(b.capital));
   
     return filteredData;
-  }
+}
 
 async function main() {
-const countries = await getApi();
-const capitalList = await getCountriesWithCapital(countries);
-console.log(capitalList);
+  const countries = await getApi();
+  const capitalList = await getCountriesWithCapital(countries);
+  console.log(capitalList);
 }
 
 window.addEventListener('load', main)
