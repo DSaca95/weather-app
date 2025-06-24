@@ -28,8 +28,7 @@ function renderCapitalsAndCountries(countries){
   countries.forEach((country, index) => {
     const countryStructure = `
       <li id="country-${index}"class="country-card">
-        <h2 id='capital-${index}'>${country.capital}</h2> -
-        <h3>${country.country}</h3>
+        <h2 id='capital-${index}'>${country.capital}(${country.country})</h2>
       </li>
     `
 
@@ -44,20 +43,38 @@ async function buildUrl(apikey, capital) {
   return currentCapitalWeatherData;
 }
 
+function renderCapitalWeatherData(data) {
+  const weatherDiv = document.getElementById('weatherdetails-container');
+  weatherDiv.innerHTML = '';
+
+  const weatherStructure = `
+    <h1>${data.location.name}</h1>
+    <p>${data.location.localtime}</p>
+    <p>${data.current.cloud}%</p>
+    <p>${data.current.temp_c}°C</p>
+    <p>${data.current.temp_f}°F</p>
+    <p>${data.current.wind_dir}</p>
+    <p>${data.current.wind_kph}Km/H</p>
+  `;
+
+  weatherDiv.insertAdjacentHTML('beforeend', weatherStructure)
+  console.log(data);
+}
+
 async function main() {
   const touristApi = `https://jvvkjy8utk.execute-api.eu-central-1.amazonaws.com/tourist/api/countries/all`;
   const weatherApiKey = `f38f4f0beb9143a48b9160428252306`;
-
   const countries = await fetchData(touristApi);
-
   const capitalList = await getCountriesWithCapital(countries);
+
   renderCapitalsAndCountries(capitalList);
 
   const capitals = document.querySelectorAll("h2")
 
   capitals.forEach((capital) => {
     capital.addEventListener('click', async function (){
-      await buildUrl(weatherApiKey, capital.innerText)
+      const weatherData = await buildUrl(weatherApiKey, capital.innerText)
+      renderCapitalWeatherData(weatherData);
     });
   })
 }
