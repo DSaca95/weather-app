@@ -51,10 +51,11 @@ function renderCapitalWeatherData(data) {
     <h1>${data.location.name}</h1>
     <p>${data.location.localtime}</p>
     <p>${data.current.cloud}%</p>
-    <p>${data.current.temp_c}°C</p>
+    <p>${data.current.temp_c}°C - ${data.current.condition.text}</p>
     <p>${data.current.temp_f}°F</p>
     <p>${data.current.wind_dir}</p>
     <p>${data.current.wind_kph}Km/H</p>
+    <p>${data.current.uv}UV</p>
   `;
 
   weatherDiv.insertAdjacentHTML('beforeend', weatherStructure)

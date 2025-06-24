@@ -45,22 +45,27 @@ body {
     gap: 15px;
     margin: 0;
     padding: 1rem;
-    background: #eaeaea;
+    background-image:linear-gradient(to right, rgba(138, 186, 216, 0.4), rgba(109, 165, 165, 1));
     grid-area: header;
     box-shadow: 3px 0 5px #323232;
 }
+
 #countries-container {
     grid-area: city;
     max-height: 80vh;
-    background: #eaeaea;
+    background-image:linear-gradient(to right, rgba(138, 186, 216, 0.4), rgba(109, 165, 165, 1));
     border-radius: 1rem;
     box-shadow: 3px 0 5px #323232;
 }
 #weatherdetails-container {
     grid-area: weather;
-    background: #eaeaea;
+    background-image:linear-gradient(to left, rgba(138, 186, 216, 0.4), rgba(109, 165, 165, 1));
     border-radius: 1rem;
     box-shadow: 3px 0 5px #323232;
+}
+
+#weatherdetails-container p {
+    font-family: sans-serif;
 }
 #countries-list {
     margin: 0;
@@ -70,11 +75,11 @@ body {
 }
 
 #countries-list li{
-    display: flex;
     justify-content: left;
     align-items: center;
     gap: 15px;
     text-wrap: nowrap;
+    font-family:  sans-serif;
 }
 #countries-list li h2, h3 {
     margin: 0;
@@ -97,7 +102,7 @@ body {
     grid-template-columns: 1fr;
     grid-template-areas: 
     ' header'
-    'city'
-    'weather';
+    'weather'
+    'city';
     }
 }
