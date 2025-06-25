@@ -73,6 +73,45 @@ function renderCapitalWeatherData(data) {
   console.log(data);
 }
 
+function setupNavigationButtons(capitalList, weatherApiKey, renderCapitals) {
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next'); 
+  let currentCityIndex = 0;
+
+  async function updateWeather() {
+    const capital = capitalList[currentCityIndex].capital;
+    const data = await buildUrl(weatherApiKey, capital);
+    renderCapitals(data);
+    updateButtons();
+  }
+
+  function updateButtons() {
+    prevBtn.disabled = currentCityIndex === 0;
+    nextBtn.disabled = currentCityIndex === capitalList.length - 1;
+  }
+
+  prevBtn.addEventListener('click', async () => {
+    if (currentCityIndex > 0) {
+      currentCityIndex--;
+      await updateWeather();
+    }
+  });
+
+  nextBtn.addEventListener('click', async () => {
+    if (currentCityIndex < capitalList.length - 1) {
+      currentCityIndex++;
+      await updateWeather();
+    }
+  });
+
+  updateWeather();
+
+  return (index) => {
+    currentCityIndex = index;
+    updateWeather();
+  }
+}
+
 async function main() {
   const touristApi = `https://jvvkjy8utk.execute-api.eu-central-1.amazonaws.com/tourist/api/countries/all`;
   const weatherApiKey = `f38f4f0beb9143a48b9160428252306`;
@@ -81,14 +120,14 @@ async function main() {
 
   renderCapitalsAndCountries(capitalList);
 
-  const capitals = document.querySelectorAll("h2")
+  const setIndex = setupNavigationButtons(capitalList, weatherApiKey, renderCapitalWeatherData);
 
-  capitals.forEach((capital) => {
-    capital.addEventListener('click', async function (){
-      const weatherData = await buildUrl(weatherApiKey, capital.innerText)
-      renderCapitalWeatherData(weatherData);
+  const capitals = document.querySelectorAll("h2");
+  capitals.forEach((capitalEl, index) => {
+    capitalEl.addEventListener('click', () => {
+      setIndex(index);
     });
-  })
+  });
 }
 
 window.addEventListener('load', main);

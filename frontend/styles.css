@@ -1,7 +1,7 @@
 .roboto-body {
     font-family: "Roboto", sans-serif;
     font-optical-sizing: auto;
-    font-weight: <weight>;
+    font-weight: weight;
     font-style: normal;
     font-variation-settings:
       "wdth" 100;
@@ -12,19 +12,27 @@ body {
     padding: 0;
     font-family: 'Roboto';
     background: #999;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 #root {
     margin:0;
     padding:0;
+    border-radius: 30px;
+    background-color: #fff;
     display: grid;
-    width: 100vw;
-    height: 100vh;
+    width: 98vw;
+    height: 98vh;
     grid-template-columns: auto 1fr;
     grid-template-areas: 
     'header header'
     'city weather';
+    grid-gap: 1rem;
     max-width: 100vw;
-    border-radius: 30px;
+    
     
 }
 .nav-container {
@@ -36,30 +44,18 @@ body {
     background: #fff;
     /*background-image:linear-gradient(to right, rgba(138, 186, 216, 0.4), rgba(109, 165, 165, 1));*/
     grid-area: header;
+    border-radius: 30px 30px 0 0;
     
 }
 
 #countries-container {
     grid-area: city;
     background: rgb(248, 248, 248);
+    border-radius: 0 0 0 30px;
     /*background-image:linear-gradient(to right, rgba(138, 186, 216, 0.4), rgba(109, 165, 165, 1));*/
     
 }
-#weatherdetails-container {
-    grid-area: weather;
-    /*background-image:linear-gradient(to left, rgba(138, 186, 216, 0.4), rgba(109, 165, 165, 1));*/
-    background: #fff;
-    padding: 1rem;
-}
 
-#weatherdetails-container p {
-    font-family: sans-serif;
-}
-#weatherdetails-container h1 {
-    font-weight: 200;
-    margin: 0;
-    padding: 0;
-}
 #countries-list {
     margin: 0;
     padding: 0;
@@ -70,13 +66,11 @@ body {
     overflow-y: scroll;
     overflow-x: hidden;
     grid-gap: 1rem;
+    justify-items: center;
 }
 
 #countries-list li{
-    justify-content: left;
-    align-items: center;
-    gap: 15px;
-    width: 100%;
+    width: 80%;
     text-wrap: nowrap;
     font-family:  'Roboto';
     font-weight: 200;
@@ -87,6 +81,7 @@ body {
     box-shadow: 1px 0 3px #333;
     transition: 0.35s ease-in;
     cursor: pointer;
+    list-style: none;
 }
 
 #countries-list li:hover {
@@ -104,6 +99,75 @@ body {
     font-size: 0.95em;
     font-weight: 600;
 }
+/* WEATHER Container */
+#weatherdetails-container {
+    grid-area: weather;
+    /*background-image:linear-gradient(to left, rgba(138, 186, 216, 0.4), rgba(109, 165, 165, 1));*/
+    background: #fff;
+    padding: 0;
+    display: flex;
+    align-items: start;
+    justify-content: center;
+}
+
+.weather-card {
+    font-weight: 200;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto 1fr auto;
+    background: rgba(230,230,230,0.45);
+    border-radius: 30px;
+}
+.weather-header {
+    margin: 0;
+    padding: 1rem;
+    grid-column: 1 / 4;
+    grid-row: 1 / 2;
+    justify-content: space-between;
+    display: flex;
+}
+.weather-main {
+    margin: 0;
+    padding: 1rem;
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+.temperature-info {
+    margin: 0;
+    padding: 1rem;
+}
+#prev, #next {
+    margin: 0;
+    padding: 1rem;
+    background: rgba(230,230,230,0.45);
+    border: none;
+    text-transform: uppercase;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.35s ease-in;
+    border-radius: 30px;
+
+}
+#prev:hover, #next:hover {
+    background: rgba(255,255,255,1);
+    border:#333 solid;
+    letter-spacing: 0.05em;
+    font-size: 1.25rem;
+}
+
+.temp-c {
+    display: block;
+    color: #666;
+    font-size: calc(1rem + 10vw);
+    font-weight: 500;
+    padding: 0;
+    margin: 0;
+}
+
 
 /*DESKTOP*/
 @media screen and (max-width: 1080px) {
