@@ -122,11 +122,27 @@ async function getCountryNeighbours(url ,countrycca3) {
   const data = await fetchData(uniqueUrl);
   const borders = data.borders;
 
-  console.log(borders);
+  borders.forEach( async (border) => {
+    const borderDetails = await fetchData(url + border);
+    const capitalName = borderDetails.capitals[0];
 
+    const neighboursContainer = document.getElementById('dropdown-div');
+
+    const bordersStructure = `
+    <a href=''>${capitalName}</a>
+    `
+    neighboursContainer.insertAdjacentHTML('beforeend', bordersStructure)
+  })
 }
 
+function buildCurrenciesUrl(apikey, clickedCurrencies, currencies) {
+  const currenciesUrl = `https://api.freecurrencyapi.com/v1/historical?apikey=${apikey}&base_currency=${clickedCurrencies}&currencies=${currencies}`;
+  return currenciesUrl;
+}
+
+
 async function main() {
+  const currenciesApi = `fca_live_JhXVlbdTUULjEF3aO9Gk2N2XAJwN40KzDTYYpXbC`;
   const touristApi = `https://jvvkjy8utk.execute-api.eu-central-1.amazonaws.com/tourist/api/countries/all`;
   const weatherApiKey = `f38f4f0beb9143a48b9160428252306`;
   const countries = await fetchData(touristApi);
@@ -139,7 +155,6 @@ async function main() {
   const capitals = document.querySelectorAll("h2");
   capitals.forEach((capitalEl, index) => {
     capitalEl.addEventListener('click', () => {
-      getCountryNeighbours(countryBycca3, capitalEl.dataset.cca3)
       setIndex(index);
     });
   });
