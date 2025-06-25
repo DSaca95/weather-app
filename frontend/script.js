@@ -1,3 +1,5 @@
+const countryBycca3 = `https://jvvkjy8utk.execute-api.eu-central-1.amazonaws.com/tourist/api/countries/by-cca3/`
+
 async function fetchData(url){
     try {
         const response = await fetch(url);
@@ -14,6 +16,7 @@ function getCountriesWithCapital(data) {
         return {
           country: element.name.common,
           capital: element.capitals[0],
+          cca3: element.cca3
         };
       });
   
@@ -28,7 +31,7 @@ function renderCapitalsAndCountries(countries){
   countries.forEach((country, index) => {
     const countryStructure = `
       <li id="country-${index}"class="country-card">
-        <h2 id='capital-${index}'>${country.capital}(${country.country})</h2>
+        <h2 id='capital-${index}' data-cca3=${country.cca3}>${country.capital}(${country.country})</h2>
       </li>
     `
 
@@ -57,20 +60,19 @@ function renderCapitalWeatherData(data) {
       <img src="https:${data.current.condition.icon}" alt="${data.current.condition.text}">
       <div class="temperature-info">
         <p class="temp-c">${data.current.temp_c}°C</p>
+        </div>
+        </div>
+        <div class="weather-details">
+        <p>☁️ Cloud: <strong>${data.current.cloud}%</strong></p>
+        <p>🌬️ Wind: <strong>${data.current.wind_kph} km/h</strong> (${data.current.wind_dir})</p>
+        <p>🌞 UV-index: <strong>${data.current.uv}</strong></p>
         <p class="condition">${data.current.condition.text}</p>
         <p class="temp-f">${data.current.temp_f}°F</p>
-      </div>
-    </div>
-    <div class="weather-details">
-      <p>☁️ Cloud: <strong>${data.current.cloud}%</strong></p>
-      <p>🌬️ Wind: <strong>${data.current.wind_kph} km/h</strong> (${data.current.wind_dir})</p>
-      <p>🌞 UV-index: <strong>${data.current.uv}</strong></p>
     </div>
   </div>
 `;
 
   weatherDiv.insertAdjacentHTML('beforeend', weatherStructure)
-  console.log(data);
 }
 
 function setupNavigationButtons(capitalList, weatherApiKey, renderCapitals) {
@@ -80,7 +82,9 @@ function setupNavigationButtons(capitalList, weatherApiKey, renderCapitals) {
 
   async function updateWeather() {
     const capital = capitalList[currentCityIndex].capital;
+    const cca3 = capitalList[currentCityIndex].cca3;
     const data = await buildUrl(weatherApiKey, capital);
+    await getCountryNeighbours(countryBycca3, cca3)
     renderCapitals(data);
     updateButtons();
   }
@@ -112,6 +116,16 @@ function setupNavigationButtons(capitalList, weatherApiKey, renderCapitals) {
   }
 }
 
+async function getCountryNeighbours(url ,countrycca3) {
+  const uniqueUrl = url + countrycca3;
+  
+  const data = await fetchData(uniqueUrl);
+  const borders = data.borders;
+
+  console.log(borders);
+
+}
+
 async function main() {
   const touristApi = `https://jvvkjy8utk.execute-api.eu-central-1.amazonaws.com/tourist/api/countries/all`;
   const weatherApiKey = `f38f4f0beb9143a48b9160428252306`;
@@ -125,6 +139,7 @@ async function main() {
   const capitals = document.querySelectorAll("h2");
   capitals.forEach((capitalEl, index) => {
     capitalEl.addEventListener('click', () => {
+      getCountryNeighbours(countryBycca3, capitalEl.dataset.cca3)
       setIndex(index);
     });
   });
