@@ -68,23 +68,24 @@ function renderCapitalWeatherData(data) {
         <p>🌞 UV-index: <strong>${data.current.uv}</strong></p>
         <p class="condition">${data.current.condition.text}</p>
         <p class="temp-f">${data.current.temp_f}°F</p>
-    </div>
-  </div>
-`;
-
-  weatherDiv.insertAdjacentHTML('beforeend', weatherStructure)
-}
-
-function setupNavigationButtons(capitalList, weatherApiKey, renderCapitals) {
-  const prevBtn = document.getElementById('prev');
-  const nextBtn = document.getElementById('next'); 
-  let currentCityIndex = 0;
-
-  async function updateWeather() {
-    const capital = capitalList[currentCityIndex].capital;
-    const cca3 = capitalList[currentCityIndex].cca3;
-    const data = await buildUrl(weatherApiKey, capital);
-    await getCountryNeighbours(countryBycca3, cca3)
+        </div>
+        </div>
+        `;
+        
+        weatherDiv.insertAdjacentHTML('beforeend', weatherStructure)
+      }
+      
+      function setupNavigationButtons(capitalList, weatherApiKey, renderCapitals) {
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next'); 
+        let currentCityIndex = 0;
+        
+        async function updateWeather() {
+          const capital = capitalList[currentCityIndex].capital;
+          const cca3 = capitalList[currentCityIndex].cca3;
+          const data = await buildUrl(weatherApiKey, capital);
+          await getCountryNeighbours(countryBycca3, cca3);
+          await getCountriesCurrencies(countryBycca3, cca3);
     renderCapitals(data);
     updateButtons();
   }
@@ -135,6 +136,23 @@ async function getCountryNeighbours(url ,countrycca3) {
   })
 }
 
+async function getCountriesCurrencies(cc3Url, cc3) {
+  const currenciesUrl = cc3Url + cc3;
+  const data = await fetchData(currenciesUrl);
+  const currencies = data.currencies;
+
+  const currencyDiv = document.getElementById('currency-div');
+  currencyDiv.innerHTML = '';
+
+  for (const code in currencies) {
+    const currency = currencies[code];
+    const currencyHtml = `<a href="#">${code} – ${currency.name}</a>`;
+    currencyDiv.insertAdjacentHTML('beforeend', currencyHtml);
+  }
+}
+
+
+
 function buildCurrenciesUrl(apikey, clickedCurrencies, currencies) {
   const currenciesUrl = `https://api.freecurrencyapi.com/v1/historical?apikey=${apikey}&base_currency=${clickedCurrencies}&currencies=${currencies}`;
   return currenciesUrl;
@@ -149,6 +167,7 @@ async function main() {
   const capitalList = await getCountriesWithCapital(countries);
 
   renderCapitalsAndCountries(capitalList);
+
 
   const setIndex = setupNavigationButtons(capitalList, weatherApiKey, renderCapitalWeatherData);
 
