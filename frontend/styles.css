@@ -23,7 +23,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #eee;
+    background-color: #333;
 }
 #root {
     margin:0;
@@ -80,7 +80,7 @@ body {
     text-wrap: wrap;
     font-family:  'Roboto';
     font-weight: 200;
-    background-color: var(--color-alabster);
+    background-color: #eee;
     color: #333;
     border-radius: 1rem;
     padding: 1rem;
@@ -91,7 +91,7 @@ body {
 }
 
 #countries-list li:hover {
-    background-color: var(--color-bone);
+    background-color: #fff;
     letter-spacing: 0.05em;
     font-size: 1.05rem;
 
@@ -132,9 +132,10 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     grid-template-rows: auto;
-    background-color: var(--color-alabster);
+    background-color: #eee;
     border-radius: 30px;
     box-shadow: inset -1px 1px 2px var(--color-battleship-gray), inset 1px -1px 2px var(--color-bone);
+    box-shadow: -1px 1px 16px var(--color-battleship-gray), 1px -1px 16px var(--color-bone);
 
 }
 .weather-header {
@@ -259,8 +260,8 @@ body {
 footer {
     margin: 0;
     padding: 1rem;
-    background-color: var(--color-battleship-gray);
-    color: var(--color-bone);
+    background-color: #eee;
+    color: var(--color-jet);
     grid-area: footer;
     border-radius: 0 0 30px 30px;
     display: flex;
