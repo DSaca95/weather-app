@@ -181,10 +181,10 @@ body {
 
 #dropdown-div a, #currency-div a {
   color: black;
-  padding: 1rem;
+  padding: 0.5rem;
   text-decoration: none;
   display: block;
-  font-size: calc(0.25rem + 1vw);
+  font-size: calc(0.25rem + 0.5vw);
 }
 
 #neigbor-btn:hover #dropdown-div, #currency-btn:hover #currency-div {
