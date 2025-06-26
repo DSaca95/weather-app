@@ -50,6 +50,7 @@ function renderCapitalWeatherData(data) {
   <div class="weather-card">
   <div class="weather-header">
   <h1 id="currentCity">${data.location.name}</h1>
+  <div id="currency-list"></div>
   <p class="localtime">${data.location.localtime}</p>
   </div>
   <div class="weather-main">
@@ -163,13 +164,13 @@ async function getCountriesCurrencies(cc3Url, cc3) {
   const currenciesUrl = cc3Url + cc3;
   const data = await fetchData(currenciesUrl);
   const currencies = data.currencies;
-  const currencyDiv = document.getElementById('currency-div');
-  currencyDiv.innerHTML = '';
+  const currencyDiv = document.getElementById('currency-list');
   
   for (const code in currencies) {
     const currency = currencies[code];
-    const currencyHtml = `<a href="#">${code} – ${currency.name}</a>`;
-    currencyDiv.insertAdjacentHTML('beforeend', currencyHtml);
+    const currencyEl = document.createElement('p');
+    currencyEl.textContent = `${code} – ${currency.name} (${currency.symbol})`;
+    currencyDiv.appendChild(currencyEl);
   }
 }
 
