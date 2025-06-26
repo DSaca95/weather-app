@@ -15,7 +15,8 @@
 	<!-- RUN: node backend/server.js -->
 	<div id="root">
 		<nav class="nav-container">
-			<h1>Weather in Capitals</h1>
+			<a id="logo-holder" href="#"></a>
+			<input id="search-input" placeholder="Search...">
 			<button id="prev">Previous</button>
 			<button id="next">Next</button>
 			<button id="neigbor-btn">Neigbors
@@ -27,10 +28,14 @@
 		</nav>
 		
 		<div id="countries-container">
-			<ul id="countries-list"></ul>
+			<ul id="countries-list">Capitals: </ul>
 		</div>
 
 		<div id="weatherdetails-container"></div>
+		<footer id="footer">
+			<p>Author: BALINT CSAPO, LASZLO TOTH, SANDOR DALMADI</p>
+			<img src="icons/logo-01.svg">
+		</footer>
 	</div>
 </body>
 </html>

@@ -63,9 +63,9 @@ function renderCapitalWeatherData(data) {
         </div>
         </div>
         <div class="weather-details">
-        <p>☁️ Cloud: <strong>${data.current.cloud}%</strong></p>
-        <p>🌬️ Wind: <strong>${data.current.wind_kph} km/h</strong> (${data.current.wind_dir})</p>
-        <p>🌞 UV-index: <strong>${data.current.uv}</strong></p>
+        <p><img class="icons" src=/icons/icon-03.svg> Cloud: <strong>${data.current.cloud}%</strong></p>
+        <p><img class="icons" src=/icons/icon-01.svg> Wind: <strong>${data.current.wind_kph} km/h</strong> (${data.current.wind_dir})</p>
+        <p><img class="icons" src=/icons/icon-02.svg> UV-index: <strong>${data.current.uv}</strong></p>
         <p class="condition">${data.current.condition.text}</p>
         <p class="temp-f">${data.current.temp_f}°F</p>
         </div>
@@ -75,7 +75,7 @@ function renderCapitalWeatherData(data) {
         weatherDiv.insertAdjacentHTML('beforeend', weatherStructure)
       }
       
-      function setupNavigationButtons(capitalList, weatherApiKey, renderCapitals) {
+function setupNavigationButtons(capitalList, weatherApiKey, renderCapitals) {
         const prevBtn = document.getElementById('prev');
         const nextBtn = document.getElementById('next'); 
         let currentCityIndex = 0;
@@ -151,32 +151,53 @@ async function getCountriesCurrencies(cc3Url, cc3) {
   }
 }
 
-
-
 function buildCurrenciesUrl(apikey, clickedCurrencies, currencies) {
   const currenciesUrl = `https://api.freecurrencyapi.com/v1/historical?apikey=${apikey}&base_currency=${clickedCurrencies}&currencies=${currencies}`;
   return currenciesUrl;
 }
 
+function filterCapitals(capitalList, searchValue) {
+  return capitalList.filter(item =>
+    item.capital.toLowerCase().includes(searchValue.toLowerCase())
+  );
+}
 
 async function main() {
+  const searchInput = document.getElementById('search-input');
   const currenciesApi = `fca_live_JhXVlbdTUULjEF3aO9Gk2N2XAJwN40KzDTYYpXbC`;
   const touristApi = `https://jvvkjy8utk.execute-api.eu-central-1.amazonaws.com/tourist/api/countries/all`;
   const weatherApiKey = `f38f4f0beb9143a48b9160428252306`;
+
   const countries = await fetchData(touristApi);
   const capitalList = await getCountriesWithCapital(countries);
 
   renderCapitalsAndCountries(capitalList);
-
-
   const setIndex = setupNavigationButtons(capitalList, weatherApiKey, renderCapitalWeatherData);
 
-  const capitals = document.querySelectorAll("h2");
-  capitals.forEach((capitalEl, index) => {
-    capitalEl.addEventListener('click', () => {
-      setIndex(index);
+  const attachCapitalClickListeners = (list) => {
+    const capitalElements = document.querySelectorAll('h2');
+    capitalElements.forEach((capitalEl) => {
+      capitalEl.addEventListener('click', () => {
+        const selectedCapital = capitalEl.textContent.split("(")[0].trim();
+        const foundIndex = capitalList.findIndex(obj => obj.capital === selectedCapital);
+        if (foundIndex !== -1) {
+          setIndex(foundIndex);
+        }
+      });
     });
+  };
+
+  attachCapitalClickListeners(capitalList);
+
+  searchInput.addEventListener('input', () => {
+    const searchValue = searchInput.value;
+    const filtered = filterCapitals(capitalList, searchValue);
+    const countriesList = document.getElementById('countries-list');
+    countriesList.innerHTML = '';
+    renderCapitalsAndCountries(filtered);
+    attachCapitalClickListeners(filtered);
   });
 }
+
 
 window.addEventListener('load', main);
