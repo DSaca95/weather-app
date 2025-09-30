@@ -1,3 +1,5 @@
+// APIkey SCREAMIN CASE
+
 const currenciesApi = `fca_live_JhXVlbdTUULjEF3aO9Gk2N2XAJwN40KzDTYYpXbC`;
 const touristApi = `https://jvvkjy8utk.execute-api.eu-central-1.amazonaws.com/tourist/api/countries/all`;
 const weatherApiKey = `f38f4f0beb9143a48b9160428252306`;
@@ -193,7 +195,8 @@ async function main() {
   renderCapitalsAndCountries(capitalList);
   const setIndex = setupNavigationButtons(capitalList, weatherApiKey, renderCapitalWeatherData);
   setIndex(0);
-
+  
+  // kiszervezhető.
   const attachCapitalClickListeners = (list) => {
     const capitalElements = document.querySelectorAll('h2');
     capitalElements.forEach((capitalEl) => {

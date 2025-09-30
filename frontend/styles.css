@@ -289,8 +289,8 @@ footer p {
     background-position: bottom center;
     background-repeat: no-repeat;
     background-size: 40%;
-    min-width: 200px;
-    min-height: 100px;
+    min-width: 5vw;
+    min-height: 5vh;
     margin: 0;
     padding: 1rem;
     text-align: center;
